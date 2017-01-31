@@ -14,7 +14,7 @@ The different flags are listed below with descriptions. The default value is ind
 ### Robot Specific
 These flags are specifically to modify different robot urdfs. If you are using the generic vector URDF, then set all of these to false
   * `poli_urdf` (`false`): Sets the URDF to be Poli specific
-  * `prentice_urdf` (`false`): Sets the URDF to be Prentice specific (currently not used)
+  * `prentice_urdf` (`false`): DO NOT USE YET. Sets the URDF to be Prentice specific (currently not used)
 
 ### General
   * `verbose` (`false`): global flag for some nodes that are more verbose when printing
