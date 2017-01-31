@@ -59,9 +59,10 @@ See [`hlpr_speech`](https://github.com/HLP-R/hlpr_speech/wiki/Getting%20Started)
   * `lookat_waypoint_server` (`false`): This is an action server that takes in a list of waypoints for the robot to look at. More details on how to run this to follow... (or ask Vivian)
 
 ### Kinesthetic Teaching
-  * basic_kinesthetic_mode
-  * basic_kt_folder_loc
-  * basic_kt_folder_name
-  * basic_kt_data_prefix
-  * kinesthetic_record
-  * record_topics
+For more details see [hlpr_kinesthetic_teaching](https://github.com/HLP-R/hlpr_kinesthetic_teaching/wiki).
+  * `basic_kinesthetic_mode` (`false`): If enabled, this allows voice commands to interact with the robot. Currently it supports a very small subset of commands that include gravity comp mode and open/close gripper. To extend this - see `basic_kinesthetic_interaction.py` in the `hlpr_kinesthetic_interaction` package.
+  * `basic_kt_folder_loc` (`~/`): Path for where the folder for writing demo data is located
+  * `basic_kt_folder_name` (`kt_data`): Folder name for where demos will be written
+  * `basic_kt_data_prefix` (`kt_demo`): Prefix to append to demo names (e.g. `kt_demo_00.bag`)
+  * `kinesthetic_record` (`false`): Enables the recording node. Without it, you cannot record basic bag files. This is a very simplistic implementation of the record node located in the `hlpr_record_demonstration` package. It is advised to replace this if you need anything more robust.
+  * `record_topics` (`$(find hlpr_record_demonstration)/data/topics.yaml`): This file indicates what rostopics you would like to record when doing kinesthetic teaching and recording the demo. Advised to copy that file and replace the path to your own project specific recording.
