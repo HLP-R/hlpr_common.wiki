@@ -27,32 +27,36 @@ See [navigation](https://github.com/StanleyInnovation/vector_v1/wiki/Navigation)
   * `nav_rviz` (`true`): This launches the rviz visualization of the nav stack interface provided by stanley
 
 ### Arm and Gripper Drivers
-  * `jaco_arm` (`true`):
-  * `gripper_actions` (`false`):
-  * `pub_eef` (`true`):
-  * `eef_link` (`/right_ee_link`):
+See [hlpr_manipulation](https://github.com/HLP-R/hlpr_manipulation/wiki/Getting%20Started) for more details
+  * `jaco_arm` (`true`): This launches the wpi_jaco_wrapper driver using all default values except for `sim`, which is set in the general flags.
+  * `gripper_actions` (`false`): This launches the gripper_actions driver from the `robotiq_85_gripper_actions` package
+  * `pub_eef` (`true`): This starts a simple publishers that publishes out the `eef_link` transform relative to the `base_link`. Currently, it doesn't support different values in this launch file, but can easily be changed to change the base link name.
+  * `eef_link` (`/right_ee_link`): The specific end-effector name for the arm. Note: this is used in several places that use the `eef_link` as a parameter.
 
 ### Moveit package related
-  * `jaco_moveit` (`false`)
-  * `use_octomap` (`false`)
-  * `jaco_moveit_wrapper` (`false`)
-  * `jaco_primitive_actions` (`false`)
-  * `jaco_common_actions` (`false`)
+See [hlpr_manipulation_moveit](https://github.com/HLP-R/hlpr_manipulation/wiki/Getting%20Started#launch-moveit--pipeline) for some basic details
+  * `jaco_moveit` (`false`): This turns on moveit for the jaco arm. With different URDFs, we need different srdfs. Currently, it is setup to load the srdf for Poli correctly (`$(find poli_moveit_config)/config/vector.srdf`). There is something similar for Prentice (`$(find prentice_moveit_config)/config/vector.srdf`), however, the Prentice package does not yet exist because it is not necessary yet. When both `poli_urdf` and `prentice_urdf` flags are set to `false`, then it will load the default srdf file (`$(find hlpr_wpi_jaco_moveit_config)/config/vector.srdf`).
+  * `use_octomap` (`false`): This enables the octomap to be used when computing paths. Be aware it uses the topic specified in the `hlpr_wpi_jaco_moveit_config/config/sensors_kinect.yaml` file.
+  * `jaco_moveit_wrapper` (`false`): This enables moveit wrapper in `hlpr_manipulation_actions`. See [link](https://github.com/HLP-R/hlpr_manipulation/wiki/HLP-R-Manipulation-Actions) for more details.
+  * `jaco_primitive_actions` (`false`): This enables the actions for `primitive_actions` in `hlpr_manipulation_actions`. See [link](https://github.com/HLP-R/hlpr_manipulation/wiki/HLP-R-Manipulation-Actions) for more details.
+  * `jaco_common_actions` (`false`): This enables the actions for `common_actions` in `hlpr_manipulation_actions`. See [link](https://github.com/HLP-R/hlpr_manipulation/wiki/HLP-R-Manipulation-Actions) for more details.
 
 ### Speech internal listener
-  * `speech` (`true`):
-  * `speech_config_file` (`$(find hlpr_speech_recognition)/config/speech.yaml`):
-  * `speech_yaml_list` (`$(find hlpr_speech_recognition)/data/kps.yaml`):
+See [`hlpr_speech`](https://github.com/HLP-R/hlpr_speech/wiki/Getting%20Started) for more details. Note that wiki might be out-of-date.
+  * `speech` (`true`): This enables the speech listener. This is the main node that keeps track of speech inputs and needs to be running before anything else that uses speech is used. 
+  * `speech_config_file` (`$(find hlpr_speech_recognition)/config/speech.yaml`): This file specifies key parameters used in the speech listener such as the speech publish topic, and speech rec thresholds using a real mic. See [file](https://github.com/HLP-R/hlpr_speech/blob/master/hlpr_speech_recognition/config/speech.yaml), which is the default configs
+  * `speech_yaml_list` (`$(find hlpr_speech_recognition)/data/kps.yaml`): This is the location of the file for speech tags that trigger different speech events. It is highly recommended to provide a new file location to modify this. Do not modify the default speech as it will affect everyone. This file is what needs to be changed when new/different speech tags are changed/added. Note: this needs to correlate with the dictionary files (described in external input) if speech is to be recognized with a real mic.
 
 ### Speech external input (mic or gui)
-  * `speech_gui` (`true`)
-  * `speech_dict_path` (`$(find hlpr_speech_recognition)/data/kps.dic`)
-  * `speech_kps_path` (`$(find hlpr_speech_recognition)/data/kps.txt`)
+  * `speech_gui` (`true`): This toggles the speech gui to be launched.
+  * `speech_mic` (`false`): This launches the actual speech rec system with a real mic.
+  * `speech_dict_path` (`$(find hlpr_speech_recognition)/data/kps.dic`): This is the dictionary file that pocketsphinx uses. Replace this path with custom dictionaries if new speech is to be recognized. Note: needs to match the `speech_yaml_list` file.
+  * `speech_kps_path` (`$(find hlpr_speech_recognition)/data/kps.txt`): Same as the dictionary files, this is the txt files that pocketsphinx needs. Note: needs to match the `speech_yaml_list` file.
 
 ### Lookat service
-  * `lookat` (`true`):
-  * `lookat_eef_service` (`false`):
-  * `lookat_waypoint_server` (`false`):
+  * `lookat` (`true`): Enables the lookat service. It takes in the `poli_urdf` value to trigger the correct lookat IK parameters. 
+  * `lookat_eef_service` (`false`): This computes the lookat values for `eef_link` specified in the prior parameters. If enabled, then it listens for `std_msgs/Bool` on `lookat_eef_toggle` topic. If set to `true`, then the robot will look at its EEF.
+  * `lookat_waypoint_server` (`false`): This is an action server that takes in a list of waypoints for the robot to look at. More details on how to run this to follow... (or ask Vivian)
 
 ### Kinesthetic Teaching
   * basic_kinesthetic_mode
