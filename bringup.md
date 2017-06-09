@@ -65,4 +65,5 @@ For more details see [hlpr_kinesthetic_teaching](https://github.com/HLP-R/hlpr_k
   * `basic_kt_folder_name` (`kt_data`): Folder name for where demos will be written
   * `basic_kt_data_prefix` (`kt_demo`): Prefix to append to demo names (e.g. `kt_demo_00.bag`)
   * `kinesthetic_record` (`false`): Enables the recording node. Without it, you cannot record basic bag files. This is a very simplistic implementation of the record node located in the `hlpr_record_demonstration` package. It is advised to replace this if you need anything more robust.
+  * `kinesthetic_playback` (`false`): Enables the playback node. Without it, you cannot playback basic bag files. 
   * `record_topics` (`$(find hlpr_record_demonstration)/data/topics.yaml`): This file indicates what rostopics you would like to record when doing kinesthetic teaching and recording the demo. Advised to copy that file and replace the path to your own project specific recording.
