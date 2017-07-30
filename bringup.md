@@ -29,6 +29,7 @@ See [navigation](https://github.com/StanleyInnovation/vector_v1/wiki/Navigation)
 ### Arm and Gripper Drivers
 See [hlpr_manipulation](https://github.com/HLP-R/hlpr_manipulation/wiki/Getting%20Started) for more details
   * `jaco_arm` (`true`): This launches the wpi_jaco_wrapper driver using all default values except for `sim`, which is set in the general flags.
+  * `jaco_7dof_arm` (`false`): This launches the kinova_ros driver for the 7DOF arm using all default values except for `sim`, which is set in the general flags. DO NOT have this and `jaco_arm` set at the same time. Note: this sets whether we use the 7dof moveit launcher as well, so `jaco_moveit` already will select the correct 6dof or 7dof moveit packages.
   * `gripper_actions` (`false`): This launches the gripper_actions driver from the `robotiq_85_gripper_actions` package
   * `pub_eef` (`true`): This starts a simple publishers that publishes out the `eef_link` transform relative to the `base_link`. Currently, it doesn't support different values in this launch file, but can easily be changed to change the base link name.
   * `eef_link` (`/right_ee_link`): The specific end-effector name for the arm. Note: this is used in several places that use the `eef_link` as a parameter.
